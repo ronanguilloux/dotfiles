@@ -33,6 +33,10 @@ fi
 if [ -d "$HOME/localBin" ] ; then
     export PATH="$HOME/localBin:$PATH"
 fi
+# Node.js (old manual install)
+if [ -d "$HOME/local/bin" ] ; then
+    export PATH="$HOME/local/bin:$PATH"
+fi
 # Antigravity
 if [ -d "$HOME/.antigravity/antigravity/bin" ] ; then
     export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
@@ -48,10 +52,6 @@ fi
 # OpenCode
 if [ -d "$HOME/.opencode/bin" ] ; then
     export PATH="$HOME/.opencode/bin:$PATH"
-fi
-# Local bin
-if [ -d "$HOME/.local/bin" ] ; then
-    export PATH="$HOME/.local/bin:$PATH"
 fi
 # Golang (system install)
 if [ -d "/usr/local/go/bin" ] ; then
@@ -92,3 +92,7 @@ if [ -d "$HOME/.npm-global/bin" ] ; then
     export PATH="$HOME/.npm-global/bin:$PATH"
 fi
 
+# Local bin (uv tools, Antigravity CLI…): last, so it wins
+if [ -d "$HOME/.local/bin" ] ; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi

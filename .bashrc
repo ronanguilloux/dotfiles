@@ -120,29 +120,10 @@ PS1="$GREEN\u@\h$NO_COLOUR:\w$YELLOW\$(parse_git_branch)$NO_COLOUR\$ "
 #PS1="\[\033[01;31m\][\u@\h\[\033[00m\]:\[\033[01;34m\]\w]\[\033[00m\]\$ "
 
 # -------------------- PATHES --------------------
-# set PATH so it includes user's private Bin if it exists
-# see ~/Bin github repo
-if [ -d "$HOME/Bin" ] ; then
-    export PATH="$HOME/Bin:$PATH"
-fi
-# local, private bin
-if [ -d "$HOME/bin" ] ; then
-    export PATH="$HOME/bin:$PATH"
-fi
-# Node.js
-if [ -d "$HOME/local/bin" ] ; then
-    export PATH="$HOME/local/bin:$PATH"
-fi
-# GOPATH
-if [ -d "/usr/local/go/bin" ] ; then
-    export PATH="/usr/local/go/bin:$PATH"
+# All PATH tweaks live in ~/.pathes (shared with zsh)
+if [ -f "$HOME/.pathes" ]; then
+    . "$HOME/.pathes"
 fi
 if [ -f ~/dotfiles/functions.sh ]; then
     . ~/dotfiles/functions.sh
 fi
-
-if [ -d "$HOME/.rvm/bin" ] ; then
-    export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
-fi
-
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
