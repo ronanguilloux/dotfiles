@@ -91,3 +91,8 @@
 [include]
     # For username / creds / etc — last, so each laptop's values win
     path = ~/.gitconfig.local
+[credential]
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
+[credential "https://dev.azure.com"]
+	useHttpPath = true

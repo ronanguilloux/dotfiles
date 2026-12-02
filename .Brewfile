@@ -1,3 +1,5 @@
+# Third-party tap for mermaid-code
+tap "m8524769/tap"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Infamous electronic fortune-cookie generator
@@ -42,6 +44,8 @@ brew "zsh-history-substring-search"
 brew "zsh-syntax-highlighting"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
+# Desktop Mermaid diagram editor built for AI-first workflows
+cask "m8524769/tap/mermaid-code"
 uv "apple-books-mcp"
 uv "graphifyy"
 uv "maigret", source: "git+https://github.com/soxoj/maigret.git"
