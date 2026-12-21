@@ -132,7 +132,7 @@ alias dl='docker ps -l -q'
 
 # -------------------- Personal aliases -------------------
 alias dcp="docker-compose"
-alias pony="fortune literature science work | ponysay"
+alias pony="(cd / && fortune literature science work) | ponysay"
 alias peap='open -a /Applications/PhpStorm\ EAP.app'
 alias p='open -a /Applications/PhpStorm.app'
 alias s='open -a /Applications/Sublime\ Text.app'

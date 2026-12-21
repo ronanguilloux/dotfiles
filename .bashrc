@@ -80,7 +80,7 @@ if command -v most >/dev/null; then
 fi
 
 if command -v fortune >/dev/null && command -v ponysay >/dev/null; then
-    fortune literature science work | python3 -W "ignore::SyntaxWarning" "$(command -v ponysay)"
+    (cd / && fortune literature science work) | python3 -W "ignore::SyntaxWarning" "$(command -v ponysay)"
 fi
 
 # -------------------- Aliases --------------------

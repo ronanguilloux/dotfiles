@@ -51,7 +51,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 
 # curl -fLo ~/.oh-my-zsh/plugins/docker/_docker https://raw.github.com/felixr/docker-zsh-completion/master/_docker
-plugins=(git gh docker docker-compose brew composer npm symfony2 httpie)
+plugins=(git gh docker docker-compose brew composer npm symfony httpie)
 
 # User configuration
 export EDITOR=vim
@@ -112,9 +112,9 @@ done; unset p
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-#fortune literature science work | ponysay
+# fortune resolves names against $PWD first: a ~/work folder would shadow the "work" database
 if command -v fortune >/dev/null && command -v ponysay >/dev/null; then
-    fortune literature science work | python3 -W "ignore::SyntaxWarning" "$(command -v ponysay)"
+    (cd / && fortune literature science work) | python3 -W "ignore::SyntaxWarning" "$(command -v ponysay)"
 fi
 
 # Upgrades: at most once a day, one terminal at a time, in the background
