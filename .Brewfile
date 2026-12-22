@@ -50,7 +50,9 @@ uv "apple-books-mcp"
 uv "graphifyy"
 uv "maigret", source: "git+https://github.com/soxoj/maigret.git"
 npm "@google/gemini-cli"
-
 # Machine-only tools (untracked)
 local = File.expand_path("~/.Brewfile.local")
 instance_eval(File.read(local)) if File.exist?(local)
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+
